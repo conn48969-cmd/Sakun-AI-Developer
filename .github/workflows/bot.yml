@@ -1,5 +1,5 @@
 
-name: Sakun AI Bot
+name: Sakun AI Developer
 
 on:
   workflow_dispatch:
@@ -10,13 +10,13 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install libraries
         run: pip install -r requirements.txt
@@ -25,4 +25,4 @@ jobs:
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python bot.py
+        run: python -u bot.py
